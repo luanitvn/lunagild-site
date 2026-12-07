@@ -313,6 +313,86 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.15; }
 .lost { min-height: 72vh; display: grid; place-items: center; text-align: center; padding: 60px 20px; }
 .lost svg { width: 120px; margin: 0 auto 24px; }
 
+/* Motion layer: all decoration. The reduced-motion block below switches every animation and transition off.
+   Animations use `transform`; pointer / scroll parallax from site.js uses the separate `translate` property. */
+@keyframes shimmer { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes moonbob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -7px); } }
+@keyframes breathe { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin-back { to { transform: rotate(-360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes vial-glow { 0%, 100% { filter: drop-shadow(0 0 6px rgba(110, 231, 183, .35)); } 50% { filter: drop-shadow(0 0 16px rgba(110, 231, 183, .8)); } }
+@keyframes stamp-in { 0% { opacity: 0; transform: scale(1.7) rotate(-28deg); } 70% { opacity: 1; transform: scale(.94) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes sheen { 0%, 72% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(280%) skewX(-20deg); } }
+@keyframes twinkle { 0%, 100% { opacity: .5; transform: scale(.85) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+
+.display em, .h2 em {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--gold) 40%, var(--gold-bright) 50%, var(--gold) 60%, var(--gold) 100%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 9s ease-in-out infinite;
+}
+.hero .art::before {
+  content: ""; position: absolute; inset: -12% -18%; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(229, 193, 123, 0.2), rgba(216, 180, 254, 0.06) 55%, transparent 75%);
+  animation: breathe 7s ease-in-out infinite;
+}
+.hero .arch { animation: float 10s ease-in-out infinite; }
+.hero-moon { animation: moonbob 7s ease-in-out infinite; transition: translate .6s ease-out; }
+
+/* Phase strip: moons light up one by one, then a glow walks through the cycle (site.js adds .in / .now). */
+.js .phase-row li { opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; transition-delay: calc(var(--i, 0) * 110ms); }
+.js .phase-row.in li { opacity: 1; transform: none; }
+.phase-row svg { transition: filter .8s ease, transform .8s ease; }
+.phase-row .name { transition: color .8s ease; }
+.phase-row li.now svg { filter: drop-shadow(0 0 14px rgba(255, 243, 209, .55)); transform: translateY(-4px) scale(1.08); }
+.phase-row li.now .name { color: var(--gold-bright); }
+
+/* Ritual cards */
+.steps .in .vial { animation: bob 4.2s ease-in-out infinite; }
+.steps .in .vial:nth-child(2) { animation-delay: -.8s; }
+.steps .in .vial:nth-child(3) { animation: bob 4.2s ease-in-out -1.6s infinite, vial-glow 3s ease-in-out infinite; }
+.steps .in .vial:nth-child(4) { animation-delay: -2.4s; }
+.steps .in .vial:nth-child(5) { animation-delay: -3.2s; }
+.js .steps .stamp svg { opacity: 0; }
+.steps .in .stamp svg { animation: stamp-in .9s cubic-bezier(.2, .9, .3, 1.2) .5s both; }
+.js .steps .card.reveal { transition: opacity .9s ease, transform .9s ease, border-color .4s ease, box-shadow .4s ease; }
+.steps .card:hover { border-color: var(--gold-line); box-shadow: 0 0 40px rgba(229, 193, 123, 0.08); }
+
+/* Phones float gently; halos breathe. */
+.phone-wrap.in .phone { animation: float 9s ease-in-out infinite; }
+.show:nth-of-type(2n) .phone-wrap.in .phone { animation-delay: -4.5s; }
+.phone-wrap.in .halo { animation: breathe 8s ease-in-out infinite; }
+.more .card.in .phone { animation: float 9s ease-in-out infinite; }
+.more .card.in:nth-child(2) .phone { animation-delay: -3s; }
+.more .card.in:nth-child(3) .phone { animation-delay: -6s; }
+.js .more .card.reveal { transition: opacity .9s ease, transform .9s ease, translate .5s ease, border-color .5s ease; }
+.more .card:hover { translate: 0 -6px; border-color: var(--gold-line); }
+
+/* Seals arrive turning, one after another. */
+.js .seals li img { scale: .6; rotate: -70deg; opacity: 0; transition: scale 1s cubic-bezier(.2, .9, .3, 1.1), rotate 1.2s ease, opacity .8s ease, transform .5s ease, box-shadow .5s ease; transition-delay: calc(var(--i, 0) * 70ms); }
+.js .seals li.in img { scale: 1; rotate: 0deg; opacity: 1; }
+.js .seals li.in:hover img { transition-delay: 0s; }
+
+/* The vow: the fresco turns very slowly inside two counter-rotating rings. */
+.dome.in img { animation: spin 300s linear infinite; }
+.dome.in .ring { animation: spin 90s linear infinite; }
+.dome .ring::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 1px dotted rgba(229, 193, 123, 0.28); }
+.dome.in .ring::before { animation: spin-back 50s linear infinite; }
+.dome .ring::after {
+  content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
+  background: var(--gold-bright); box-shadow: 0 0 12px var(--gold);
+}
+
+/* Closing: the ornament twinkles, the gold button catches a passing sheen. */
+.closing .ornament svg { animation: twinkle 4s ease-in-out infinite; }
+.btn-gold { position: relative; overflow: hidden; isolation: isolate; }
+.btn-gold::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 243, 209, 0.28), transparent);
+  animation: sheen 6s ease-in-out infinite;
+}
+
 /* Scroll reveal (only with JS; without JS everything is visible). */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -320,5 +400,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.15; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  .js .reveal, .js .phase-row li, .js .seals li img, .js .steps .stamp svg { opacity: 1; transform: none; scale: none; rotate: none; }
+  .hero-moon, .hero .art, .more .card { translate: none !important; }
+  .btn-gold::after { display: none; }
 }

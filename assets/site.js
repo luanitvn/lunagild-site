@@ -1,5 +1,5 @@
-/* Lunagild public site (#54): star sky, hero moon phase cycle, lanterns over the lake, scroll reveal.
-   Everything is decoration: pages read fully without JS. Reduced motion draws one still frame and stops.
+/* Lunagild public site (#54): star sky with shooting stars, hero moon phase cycle and parallax, phase strip, typing journal line,
+   lanterns over the lake, scroll reveal. Everything is decoration: pages read fully without JS. Reduced motion draws one still frame and stops.
    Effects run only while their element is on screen. */
 (function () {
   "use strict";
@@ -64,9 +64,37 @@
       }
       c.globalAlpha = 1;
     }
-    function loopSky(t) { drawSky(t); skyRaf = requestAnimationFrame(loopSky); }
+    /* Shooting stars: one every 4 to 10 s, a short gold-white streak falling to the left. */
+    var meteors = [], nextMeteor = 0, skyLast = 0;
+    function drawMeteors(t) {
+      var dt = skyLast ? Math.min(0.05, (t - skyLast) / 1000) : 0; skyLast = t;
+      if (!nextMeteor) nextMeteor = t + 2500 + Math.random() * 3000;
+      if (t > nextMeteor) {
+        var ang = (200 + Math.random() * 18) * Math.PI / 180, sp = 650 + Math.random() * 400;
+        meteors.push({ x: sky.w * (0.3 + Math.random() * 0.7), y: sky.h * Math.random() * 0.45,
+          vx: Math.cos(ang) * sp, vy: -Math.sin(ang) * sp, len: 110 + Math.random() * 110, age: 0, life: 0.8 + Math.random() * 0.5 });
+        nextMeteor = t + 4000 + Math.random() * 6000;
+      }
+      var c = sky.ctx;
+      for (var i = meteors.length - 1; i >= 0; i--) {
+        var m = meteors[i];
+        m.age += dt; m.x += m.vx * dt; m.y += m.vy * dt;
+        if (m.age > m.life) { meteors.splice(i, 1); continue; }
+        var k = m.age / m.life, fade = k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8;
+        var sp2 = Math.sqrt(m.vx * m.vx + m.vy * m.vy), tx = m.x - m.vx / sp2 * m.len, ty = m.y - m.vy / sp2 * m.len;
+        var g = c.createLinearGradient(m.x, m.y, tx, ty);
+        g.addColorStop(0, "rgba(255,253,242," + (0.95 * fade) + ")");
+        g.addColorStop(0.25, "rgba(252,231,184," + (0.45 * fade) + ")");
+        g.addColorStop(1, "rgba(252,231,184,0)");
+        c.strokeStyle = g; c.lineWidth = 1.4; c.lineCap = "round";
+        c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(tx, ty); c.stroke();
+        c.globalAlpha = fade; c.fillStyle = LAMP;
+        c.beginPath(); c.arc(m.x, m.y, 1.6, 0, 6.2832); c.fill(); c.globalAlpha = 1;
+      }
+    }
+    function loopSky(t) { drawSky(t); drawMeteors(t); skyRaf = requestAnimationFrame(loopSky); }
     function startSky() {
-      cancelAnimationFrame(skyRaf);
+      cancelAnimationFrame(skyRaf); meteors = []; skyLast = 0; nextMeteor = 0;
       if (reduce.matches || document.hidden) { drawSky(0); return; }
       skyRaf = requestAnimationFrame(loopSky);
     }
@@ -159,11 +187,101 @@
     window.addEventListener("resize", function () { buildLake(); syncLake(); });
   }
 
-  /* Reveal on scroll. */
+  /* Phase strip: moons light up in order, then a soft glow walks through the cycle while it is on screen. */
+  var phaseRow = document.querySelector(".phase-row");
+  if (phaseRow) {
+    var phaseItems = phaseRow.querySelectorAll("li"), nowIdx = -1, phaseTimer = 0, phaseOn = false;
+    phaseItems.forEach(function (li, i) { li.style.setProperty("--i", i); });
+    function stepPhase() {
+      if (nowIdx >= 0) phaseItems[nowIdx].classList.remove("now");
+      nowIdx = (nowIdx + 1) % phaseItems.length;
+      phaseItems[nowIdx].classList.add("now");
+    }
+    function syncPhases() {
+      clearInterval(phaseTimer);
+      if (reduce.matches) { phaseRow.classList.add("in"); if (nowIdx >= 0) phaseItems[nowIdx].classList.remove("now"); nowIdx = -1; return; }
+      if (phaseOn && !document.hidden) {
+        phaseRow.classList.add("in");
+        phaseTimer = setInterval(stepPhase, 1600);
+      }
+    }
+    onScreen(phaseRow, function (v) { phaseOn = v; syncPhases(); });
+    document.addEventListener("visibilitychange", syncPhases);
+    reduce.addEventListener && reduce.addEventListener("change", syncPhases);
+  }
+
+  /* Ritual card II: the journal line types itself, a few sample lines in turn. The first line stays in the HTML. */
+  var line = document.querySelector(".lantern-line[data-lines]");
+  if (line) {
+    var lines = line.getAttribute("data-lines").split("|"), caret = line.querySelector(".caret");
+    var text = document.createTextNode(lines[0]);
+    while (line.firstChild && line.firstChild !== caret) line.removeChild(line.firstChild);
+    line.insertBefore(text, caret);
+    var li = 0, pos = lines[0].length, deleting = false, typeT = 0, lineOn = false;
+    function tick() {
+      var cur = lines[li], wait = 70;
+      if (!deleting) {
+        if (pos < cur.length) { pos++; wait = 55 + Math.random() * 70; }
+        else { deleting = true; wait = 2600; }
+      } else if (pos > 0) { pos--; wait = 28; }
+      else { deleting = false; li = (li + 1) % lines.length; cur = lines[li]; wait = 500; }
+      text.nodeValue = lines[li].slice(0, pos);
+      typeT = setTimeout(tick, wait);
+    }
+    function syncLine() {
+      clearTimeout(typeT);
+      if (reduce.matches) { li = 0; pos = lines[0].length; deleting = false; text.nodeValue = lines[0]; return; }
+      if (lineOn && !document.hidden) typeT = setTimeout(tick, 1200);
+    }
+    onScreen(line, function (v) { lineOn = v; syncLine(); });
+    document.addEventListener("visibilitychange", syncLine);
+    reduce.addEventListener && reduce.addEventListener("change", syncLine);
+  }
+
+  /* Hero: the moon leans toward the pointer; the art drifts up a little slower than the page scrolls. */
+  var hero = document.querySelector(".hero"), heroArt = document.querySelector(".hero .art"), heroMoon = document.querySelector(".hero-moon");
+  if (hero && heroArt && heroMoon) {
+    var fine = window.matchMedia("(pointer: fine)");
+    hero.addEventListener("pointermove", function (e) {
+      if (reduce.matches || !fine.matches) return;
+      var r = hero.getBoundingClientRect();
+      var dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+      heroMoon.style.translate = (dx * 18).toFixed(1) + "px " + (dy * 12).toFixed(1) + "px";
+    });
+    hero.addEventListener("pointerleave", function () { heroMoon.style.translate = ""; });
+    var scrollRaf = 0;
+    window.addEventListener("scroll", function () {
+      if (reduce.matches || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function () {
+        scrollRaf = 0;
+        var y = window.scrollY;
+        heroArt.style.translate = y < window.innerHeight * 1.2 ? "0 " + (y * 0.12).toFixed(1) + "px" : heroArt.style.translate;
+      });
+    }, { passive: true });
+  }
+
+  /* Seals: index for the staggered entrance. */
+  document.querySelectorAll(".seals li").forEach(function (el, i) { el.style.setProperty("--i", i % 4); });
+
+  /* Reveal on scroll. Siblings that arrive together come in one after another. */
   var reveals = document.querySelectorAll(".reveal");
+  function reveal(el, n) {
+    if (n) {
+      el.style.transitionDelay = Math.min(n, 5) * 110 + "ms";
+      setTimeout(function () { el.style.transitionDelay = ""; }, 1700);
+    }
+    el.classList.add("in");
+  }
   if ("IntersectionObserver" in window && !reduce.matches) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      var parents = [], counts = [];
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var k = parents.indexOf(e.target.parentNode);
+        if (k < 0) { k = parents.push(e.target.parentNode) - 1; counts[k] = 0; }
+        reveal(e.target, counts[k]++);
+        io.unobserve(e.target);
+      });
     }, { rootMargin: "0px 0px -8% 0px" });
     reveals.forEach(function (el) { io.observe(el); });
     reduce.addEventListener && reduce.addEventListener("change", function () { if (reduce.matches) reveals.forEach(function (el) { el.classList.add("in"); }); });
