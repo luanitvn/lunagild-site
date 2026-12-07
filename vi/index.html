@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunagild: Nhật ký Trăng &amp; Cảm xúc</title>
+<meta name="description" content="Nhật ký cảm xúc riêng tư theo nhịp Mặt Trăng. Mỗi đêm một dòng, thành một ngọn đèn trên Hồ Mộng. Hoàn toàn offline: không tài khoản, không quảng cáo, không theo dõi.">
+<meta name="theme-color" content="#07050D">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://luanitvn.github.io/lunagild-site/vi/">
+<link rel="alternate" hreflang="en" href="https://luanitvn.github.io/lunagild-site/">
+<link rel="alternate" hreflang="vi" href="https://luanitvn.github.io/lunagild-site/vi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Lunagild: Nhật ký Trăng &amp; Cảm xúc">
+<meta property="og:description" content="Mỗi đêm một dòng, thành một ngọn đèn trên Hồ Mộng. Nhật ký cảm xúc riêng tư, hoàn toàn offline, theo nhịp Mặt Trăng.">
+<meta property="og:url" content="https://luanitvn.github.io/lunagild-site/vi/">
+<meta property="og:image" content="https://luanitvn.github.io/lunagild-site/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, tới nội dung</a>
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="moonLit" cx="38%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#FFFDF2"/><stop offset=".55" stop-color="#FFF3D1"/><stop offset="1" stop-color="#E5C17B"/>
+    </radialGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3D1"/><stop offset="1" stop-color="#E5C17B"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Lunagild, trang chủ">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.2A12 12 0 1 0 26.8 22.5 10 10 0 1 1 20.5 5.2Z" fill="url(#goldStroke)"/><path d="M25 5.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#FFF3D1"/></svg>
+      <span>Lunagild</span>
+    </a>
+    <nav class="nav" aria-label="Chính">
+      <a href="#ritual">Nghi thức</a>
+      <a href="#seals">12 Ấn</a>
+      <a href="privacy.html">Quyền riêng tư</a>
+      <a class="keep" href="support.html">Hỗ trợ</a>
+      <a class="lang" href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Nhật ký Trăng &amp; Cảm xúc</p>
+        <h1 class="display">Cuốn nhật ký đi cùng <em>nhịp Mặt Trăng.</em></h1>
+        <p class="lede">Mỗi đêm, chọn một lọ linh khí hợp với lòng mình và viết một dòng. Lunagild ghi lại pha trăng và độ sáng đêm ấy, rồi thả lời bạn thành một ngọn đèn trôi trên Hồ Mộng.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#closing">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            Sắp có trên Google Play
+          </a>
+          <a class="btn btn-ghost" href="#vow">Lời thề riêng tư</a>
+        </div>
+        <ul class="chips">
+          <li>Android</li><li>Tiếng Việt &amp; English</li><li>Không tài khoản</li><li>Chạy offline</li>
+        </ul>
+      </div>
+      <div class="art reveal">
+        <div class="arch">
+          <img src="../assets/img/sanctuary.webp" width="720" height="1290" alt="Tranh khắc vàng: cổng thánh đường gô-tích, bướm đêm luna và vầng trăng khuyết trong đôi bàn tay mở, trên mặt nước tĩnh.">
+        </div>
+        <svg class="hero-moon" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/>
+          <path id="heroLit" d="M50 6A44 44 0 0 1 50 94A18.2 44 0 0 0 50 6Z" fill="url(#moonLit)"/>
+        </svg>
+        <span class="caption">Nghi thức đêm</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="phases" aria-labelledby="phases-title">
+    <div class="wrap">
+      <h2 id="phases-title" class="eyebrow both" style="display:flex;justify-content:center">Tám pha trăng, tám ý định</h2>
+      <ul class="phase-row">
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/></svg><span class="name">Trăng Mới</span><span class="theme">Gieo ý định</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 1 50 94A31.11 44 0 0 0 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Trăng Lưỡi Liềm Đầu Tháng</span><span class="theme">Nuôi mầm</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 1 50 94A0 44 0 0 0 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Trăng Thượng Huyền</span><span class="theme">Vượt ngưỡng</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 1 50 94A31.11 44 0 0 1 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Trăng Khuyết Thượng Huyền</span><span class="theme">Tinh chỉnh</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="url(#moonLit)" stroke="rgba(229,193,123,0.42)" stroke-width="1"/></svg><span class="name">Trăng Tròn Rằm</span><span class="theme">Soi tỏ</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 0 50 94A31.11 44 0 0 0 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Trăng Khuyết Hạ Huyền</span><span class="theme">Biết ơn</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 0 50 94A0 44 0 0 0 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Trăng Hạ Huyền</span><span class="theme">Buông bớt</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 0 50 94A31.11 44 0 0 1 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Trăng Tàn Cuối Tháng</span><span class="theme">Nghỉ ngơi</span></li>
+      </ul>
+      <p class="note">Pha trăng, độ sáng và cung của Mặt Trăng được tính ngay trên điện thoại, theo thành phố và múi giờ của bạn.</p>
+    </div>
+  </section>
+
+  <section class="section" id="ritual" aria-labelledby="ritual-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow both">Nghi thức mỗi đêm</p>
+        <h2 id="ritual-title" class="h2">Mỗi đêm một dòng. <em>Thế là đủ.</em></h2>
+        <p class="lede">Một phút trước khi ngủ là đủ. Qua nhiều tuần, những ngọn đèn cho thấy các đêm của bạn lên xuống cùng Mặt Trăng ra sao.</p>
+      </div>
+      <ol class="steps">
+        <li class="card reveal">
+          <div class="visual" aria-hidden="true">
+            <svg class="vial" viewBox="0 0 30 64"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B" stroke-opacity=".5"/><path d="M4 44h22v10a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#94A3B8" opacity=".85"/></svg>
+            <svg class="vial" viewBox="0 0 30 64"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B" stroke-opacity=".5"/><path d="M4 38h22v16a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#93C5FD" opacity=".85"/></svg>
+            <svg class="vial" viewBox="0 0 30 64" style="filter:drop-shadow(0 0 10px rgba(110,231,183,.55))"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B"/><path d="M4 31h22v23a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#6EE7B7"/></svg>
+            <svg class="vial" viewBox="0 0 30 64"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B" stroke-opacity=".5"/><path d="M4 26h22v28a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#D8B4FE" opacity=".85"/></svg>
+            <svg class="vial" viewBox="0 0 30 64"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B" stroke-opacity=".5"/><path d="M4 20h22v34a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#FDE68A" opacity=".85"/></svg>
+          </div>
+          <span class="num">I.</span>
+          <h3 class="h3">Chọn một lọ</h3>
+          <p>Năm lọ linh khí, từ Tịch Mịch, Sương Khói tới Tĩnh Tại, Thấu Thị và Huyền Quang. Muốn thì thêm vài nhãn.</p>
+        </li>
+        <li class="card reveal">
+          <div class="visual" aria-hidden="true"><div class="lantern-line">Đêm nay mặt hồ thật lặng<span class="caret"></span></div></div>
+          <span class="num">II.</span>
+          <h3 class="h3">Viết một dòng</h3>
+          <p>Một suy nghĩ, một giấc mơ, một lời cảm ơn nhỏ. Bản nháp được giữ nếu bạn rời đi, và mọi dòng đều sửa hoặc hoàn tác được.</p>
+        </li>
+        <li class="card reveal">
+          <div class="visual" aria-hidden="true">
+            <div class="stamp">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 1 50 94A31.11 44 0 0 1 50 6Z" fill="url(#moonLit)"/></svg>
+              <span>Khuyết Thượng Huyền<br>Sáng 78%</span>
+            </div>
+          </div>
+          <span class="num">III.</span>
+          <h3 class="h3">Mặt Trăng đóng ấn</h3>
+          <p>Lunagild đóng pha trăng và độ sáng của đêm ấy lên dòng chữ, rồi thả nó thành một ngọn đèn trôi trên Hồ Mộng.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Bên trong Lunagild" style="padding-top:0">
+    <div class="wrap">
+      <div class="show">
+        <div class="phone-wrap reveal"><span class="halo"></span><div class="phone"><img src="../assets/img/shots/sanctuary.webp" width="540" height="1140" loading="lazy" alt="Màn Cổ Tự: pha trăng đêm nay với một hàng trăng khắc, ba ấn Big 3, năm lọ cảm xúc và ô viết một dòng nhật ký."></div></div>
+        <div class="reveal">
+          <p class="eyebrow">Cổ Tự</p>
+          <h2 class="h2">Đêm nay, <em>trong một ánh nhìn.</em></h2>
+          <p class="lede">Mở app là đêm đã sẵn: pha trăng và độ sáng, còn mấy đêm tới Trăng Tròn, và một chỗ để viết.</p>
+          <ul class="points">
+            <li><strong>Big 3 của bạn</strong> &mdash; ba ấn Mặt Trời, Mặt Trăng và cung Mọc, đọc từ giờ và nơi sinh.</li>
+            <li><strong>Nhịp sinh học</strong> vẽ thành một làn sóng lặng, là công cụ chiêm nghiệm chứ không phải lời dự báo.</li>
+            <li><strong>Phòng thở</strong> theo nhịp 4&ndash;7&ndash;8, có thể bật âm 432&nbsp;Hz.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="show flip">
+        <div class="phone-wrap reveal"><span class="halo"></span><div class="phone"><img src="../assets/img/shots/night-message.webp" width="540" height="1140" loading="lazy" alt="Màn Thông Điệp Đêm Nay: vòm khắc ôm vầng Trăng Mới tối, chủ đề Gieo ý định và một thông điệp chiêm nghiệm ngắn."></div></div>
+        <div class="reveal">
+          <p class="eyebrow">Thông Điệp Đêm Nay</p>
+          <h2 class="h2">Một thông điệp, <em>chỉ cho đêm nay.</em></h2>
+          <p class="lede">Mỗi đêm có một thông điệp duy nhất, chọn theo pha trăng và cung Mặt Trăng đang đi qua. Tám pha nhân mười hai cung thành chín mươi sáu đêm lời để ngẫm.</p>
+          <ul class="points">
+            <li><strong>Giữ nguyên cả đêm</strong>, mở app lại cũng không đổi.</li>
+            <li><strong>Một lời gợi, không phải lời đoán</strong>: mời bạn để ý, đặt một ý định hoặc buông một điều.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="show">
+        <div class="phone-wrap reveal"><span class="halo"></span><div class="phone"><img src="../assets/img/shots/chronicles.webp" width="540" height="1140" loading="lazy" alt="Biểu đồ Hồ Mộng: làn sóng nhịp sinh học trên tranh hồ sen, Vòng 28 Đêm và các lọ theo từng pha trăng."></div></div>
+        <div class="reveal">
+          <p class="eyebrow">Hồ Mộng</p>
+          <h2 class="h2">Những đêm của bạn, <em>thành đèn trôi.</em></h2>
+          <p class="lede">Mỗi dòng nhật ký trôi trên Hồ Mộng. Lọc theo nhãn, sửa, hoặc xoá và hoàn tác. Lâu dần, những nếp đều bắt đầu sáng lên.</p>
+          <ul class="points">
+            <li><strong>Vòng 28 Đêm</strong> &mdash; bốn tuần gần nhất thành một vòng đèn, có đánh dấu Trăng Tròn và Trăng Mới.</li>
+            <li><strong>Lọ theo pha</strong> &mdash; cảm xúc trung bình ở từng pha trong tám pha, hai pha sáng nhất được thắp lên.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="more">
+        <div class="card reveal">
+          <div class="phone small"><img src="../assets/img/shots/astrolabe.webp" width="540" height="1140" loading="lazy" alt="Màn Thiên Nghi: vòm bích hoạ thiên văn khắc vàng với bánh xe bản đồ sao."></div>
+          <h3 class="h3">Thiên Nghi</h3>
+          <p>Bản đồ sao của bạn và bầu trời hôm nay, tính ngay trên máy, cùng la bàn Mặt Trăng xoay theo điện thoại để tìm trăng trên trời.</p>
+        </div>
+        <div class="card reveal">
+          <div class="phone small"><img src="../assets/img/shots/synastry.webp" width="540" height="1140" loading="lazy" alt="Màn Chỉ Tay và Tương Hợp: hai bản đồ sao chồng lên nhau dưới tranh phượng hoàng và rắn."></div>
+          <h3 class="h3">Chỉ Tay &amp; Tương Hợp</h3>
+          <p>Tự xem chỉ tay theo tranh khắc, không cần camera. Đối chiếu bản đồ sao với người thương: năm sợi chỉ, năm bậc.</p>
+        </div>
+        <div class="card reveal">
+          <div class="phone small"><img src="../assets/img/shots/breath.webp" width="540" height="1140" loading="lazy" alt="Phòng thở: mandala vàng trong bóng tối với dòng chữ Nín thở và đếm sáu giây."></div>
+          <h3 class="h3">Phòng thở</h3>
+          <p>Một mandala chậm dẫn nhịp thở 4&ndash;7&ndash;8. Âm thanh tuỳ chọn, và mọi hiệu ứng nghỉ khi bạn muốn giảm chuyển động.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lake" aria-label="Hồ Mộng">
+    <img src="../assets/img/lotus-lake.webp" width="1376" height="768" loading="lazy" alt="">
+    <canvas aria-hidden="true"></canvas>
+    <blockquote class="reveal">
+      <p>Mỗi đêm bạn viết là một ngọn đèn trên hồ.</p>
+      <cite>Hồ Mộng</cite>
+    </blockquote>
+  </section>
+
+  <section class="section" id="seals" aria-labelledby="seals-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow both">Cổ Thư</p>
+        <h2 id="seals-title" class="h2">Mười hai ấn, <em>khắc bằng vàng.</em></h2>
+        <p class="lede">Mỗi cung Hoàng Đạo một huy chương, kèm lời tích và ý nghĩa chiêm nghiệm của tám pha trăng.</p>
+      </div>
+      <ul class="seals">
+        <li class="reveal"><img src="../assets/img/seals/aries.webp" width="240" height="240" loading="lazy" alt=""><h3>Bạch Dương</h3><p>Bạch dương sừng vàng rực lửa giữa đêm sâu &mdash; lòng can đảm khởi mở và bước đi thẳng thắn.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/taurus.webp" width="240" height="240" loading="lazy" alt=""><h3>Kim Ngưu</h3><p>Kim ngưu trầm mặc giữa vườn hoa nở dưới trăng &mdash; sự bền bỉ dịu dàng và cảm quan tinh tế.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/gemini.webp" width="240" height="240" loading="lazy" alt=""><h3>Song Tử</h3><p>Cặp sao song hành trao lời theo làn gió khuya &mdash; trí tuệ linh hoạt, tò mò và giàu ngôn từ.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/cancer.webp" width="240" height="240" loading="lazy" alt=""><h3>Cự Giải</h3><p>Thuỷ triều bạc dưới vầng trăng ôm ấp vỏ ngọc trai &mdash; trực giác dịu sâu và lòng trắc ẩn.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/leo.webp" width="240" height="240" loading="lazy" alt=""><h3>Sư Tử</h3><p>Sư tử bờm vàng giữ đốm lửa dương giữa bầu trời sao &mdash; trái tim hào phóng và khí chất ấm áp.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/virgo.webp" width="240" height="240" loading="lazy" alt=""><h3>Xử Nữ</h3><p>Bó lúa vàng ánh sương dưới vòm sao khuya &mdash; sự tỉ mỉ thanh nhã và ánh nhìn tinh tường.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/libra.webp" width="240" height="240" loading="lazy" alt=""><h3>Thiên Bình</h3><p>Cán cân vàng lơ lửng giữa tinh không tĩnh lặng &mdash; khát vọng hài hoà, công tâm và nét thanh lịch.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/scorpio.webp" width="240" height="240" loading="lazy" alt=""><h3>Thiên Yết</h3><p>Bọ cạp vàng ẩn mình bên hoa quỳnh đêm &mdash; sức mạnh tái sinh mãnh liệt và nhãn quan thấu thị.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/sagittarius.webp" width="240" height="240" loading="lazy" alt=""><h3>Nhân Mã</h3><p>Mũi tên ánh lửa vút qua bầu trời đầy sao &mdash; tinh thần tự do, ham khám phá và tầm nhìn rộng mở.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/capricorn.webp" width="240" height="240" loading="lazy" alt=""><h3>Ma Kết</h3><p>Sơn dương đứng trên đỉnh đá chạm vòm sao đêm &mdash; ý chí bền bỉ, điềm đạm và sức dựng xây dài lâu.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/aquarius.webp" width="240" height="240" loading="lazy" alt=""><h3>Bảo Bình</h3><p>Chiếc bình ánh sao rót dòng nước bạc giữa đêm thanh &mdash; tư duy độc bản và tấm lòng rộng mở.</p></li>
+        <li class="reveal"><img src="../assets/img/seals/pisces.webp" width="240" height="240" loading="lazy" alt=""><h3>Song Ngư</h3><p>Đôi cá vàng xoay vòng trong mặt hồ phản chiếu ánh trăng &mdash; trực giác mềm mại và lòng đồng cảm.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="vow" aria-labelledby="vow-title">
+    <div class="wrap vow">
+      <div class="dome reveal"><span class="ring" aria-hidden="true"></span><img src="../assets/img/celestial-dome.webp" width="900" height="900" loading="lazy" alt="Bích hoạ thiên văn khắc vàng: các linh vật hoàng đạo xoay quanh một thiên cầu vàng trên nền trời xanh thẫm."></div>
+      <div class="reveal">
+        <p class="eyebrow">Lời thề của Cổ Tự</p>
+        <h2 id="vow-title" class="h2">Những đêm của bạn <em>ở lại trên máy.</em></h2>
+        <p class="lede">Lunagild không có máy chủ giữ nhật ký của bạn và thậm chí không xin quyền Internet. Bầu trời được tính ngay trên máy; danh sách thành phố đóng gói sẵn trong app.</p>
+        <ul class="counts">
+          <li><b>0</b><span>Tài khoản phải tạo</span></li>
+          <li><b>0</b><span>Quảng cáo, ở mọi bản</span></li>
+          <li><b>0</b><span>Phân tích, theo dõi</span></li>
+          <li><b>0</b><span>Quyền Internet</span></li>
+        </ul>
+        <p class="muted">Khoá app bằng mã PIN hoặc vân tay. Đổi máy bằng tệp sao lưu do chính bạn giữ, có thể đặt mật khẩu. Xoá sạch mọi thứ ở một chỗ, vĩnh viễn.</p>
+        <p><a href="privacy.html">Đọc chính sách quyền riêng tư</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="narrow">
+      <div class="section-head center reveal">
+        <p class="eyebrow both">Hỏi đáp</p>
+        <h2 id="faq-title" class="h2">Trước khi bắt đầu</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Vì sao Lunagild không cần Internet?</summary><div><p>Vị trí Mặt Trời, Mặt Trăng và các hành tinh được tính ngay trên máy; danh sách thành phố đóng gói sẵn trong app. Không cần tải gì về, nên cũng không gửi gì đi.</p></div></details>
+        <details><summary>Không nhớ giờ sinh thì sao?</summary><div><p>App dùng 12:00 trưa. Cung Mặt Trời vẫn đúng; cung Mặt Trăng có thể lệch nếu bạn sinh vào ngày Mặt Trăng đổi cung; cung Mọc và các Nhà được ẩn. Bạn có thể thêm giờ sinh sau.</p></div></details>
+        <details><summary>Xem chỉ tay có dùng camera không?</summary><div><p>Không. Bạn tự chọn hình bàn tay và ba đường chính theo tranh minh hoạ.</p></div></details>
+        <details><summary>Đây có phải app bói toán không?</summary><div><p>Không. Lunagild là cuốn nhật ký để tự chiêm nghiệm. Nội dung chiêm tinh, Mặt Trăng, nhịp sinh học, chỉ tay và tương hợp không dự đoán tương lai và không phải lời khuyên y tế, tâm lý, tài chính hay pháp lý.</p></div></details>
+        <details><summary>Đổi điện thoại thì mang nhật ký theo bằng cách nào?</summary><div><p>Cài Đặt &gt; Xuất bản sao lưu, chép tệp .json sang máy mới, rồi chọn Khôi phục từ bản sao lưu.</p></div></details>
+      </div>
+      <p class="center" style="margin-top:22px"><a href="support.html">Thêm trợ giúp và liên hệ</a></p>
+    </div>
+  </section>
+
+  <section class="section closing" id="closing" aria-labelledby="closing-title">
+    <div class="narrow reveal">
+      <img class="icon" src="../assets/img/app-icon.webp" width="512" height="512" alt="Biểu tượng Lunagild: trăng khuyết vàng với một ngôi sao và hoa sen.">
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1l2.2 6.8L19 10l-6.8 2.2L10 19l-2.2-6.8L1 10l6.8-2.2z" fill="currentColor"/></svg></div>
+      <h2 id="closing-title" class="h2" style="margin-top:22px">Lunagild sắp có <em>trên Google Play.</em></h2>
+      <p class="lede">Miễn phí trên Android, tiếng Việt và tiếng Anh. Không quảng cáo ở bất kỳ bản nào.</p>
+      <div class="actions">
+        <span class="btn btn-gold" aria-disabled="true">Sắp có trên Google Play</span>
+        <a class="btn btn-ghost" href="support.html">Liên hệ</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./" aria-label="Lunagild, trang chủ">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.2A12 12 0 1 0 26.8 22.5 10 10 0 1 1 20.5 5.2Z" fill="url(#goldStroke)"/><path d="M25 5.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#FFF3D1"/></svg>
+        <span>Lunagild</span>
+      </a>
+      <p style="margin-top:14px">Nhật ký Trăng &amp; Cảm xúc. Offline, riêng tư, không quảng cáo.</p>
+    </div>
+    <div>
+      <h2>Lunagild</h2>
+      <ul><li><a href="#ritual">Nghi thức</a></li><li><a href="#seals">12 Ấn</a></li><li><a href="../" hreflang="en" lang="en">English</a></li></ul>
+    </div>
+    <div>
+      <h2>Trợ giúp &amp; pháp lý</h2>
+      <ul><li><a href="support.html">Hỗ trợ</a></li><li><a href="privacy.html">Quyền riêng tư</a></li><li><a href="terms.html">Điều khoản sử dụng</a></li></ul>
+    </div>
+    <p class="fine">Dành cho tự chiêm nghiệm, ghi nhật ký và giải trí. Lunagild không dự đoán tương lai và không phải lời khuyên y tế, tâm lý, tài chính hay pháp lý.<br>Vị trí thiên thể tính bằng <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> (MIT). Dữ liệu thành phố &copy; <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Phông TeX Gyre Pagella (<a href="https://www.gust.org.pl/projects/e-foundry/licenses">GUST Font License</a>).<br>&copy; 2026 Lunagild.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

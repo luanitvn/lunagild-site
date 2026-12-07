@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunagild: Moon &amp; Mood Journal</title>
+<meta name="description" content="A private mood journal that keeps time with the Moon. One line a night, a lantern on the Dream Lake. 100% offline: no account, no ads, no tracking.">
+<meta name="theme-color" content="#07050D">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://luanitvn.github.io/lunagild-site/">
+<link rel="alternate" hreflang="en" href="https://luanitvn.github.io/lunagild-site/">
+<link rel="alternate" hreflang="vi" href="https://luanitvn.github.io/lunagild-site/vi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lunagild: Moon &amp; Mood Journal">
+<meta property="og:description" content="One line a night, a lantern on the Dream Lake. A private, fully offline mood journal that keeps time with the Moon.">
+<meta property="og:url" content="https://luanitvn.github.io/lunagild-site/">
+<meta property="og:image" content="https://luanitvn.github.io/lunagild-site/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="moonLit" cx="38%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#FFFDF2"/><stop offset=".55" stop-color="#FFF3D1"/><stop offset="1" stop-color="#E5C17B"/>
+    </radialGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3D1"/><stop offset="1" stop-color="#E5C17B"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Lunagild home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.2A12 12 0 1 0 26.8 22.5 10 10 0 1 1 20.5 5.2Z" fill="url(#goldStroke)"/><path d="M25 5.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#FFF3D1"/></svg>
+      <span>Lunagild</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#ritual">Ritual</a>
+      <a href="#seals">Twelve Seals</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="keep" href="support.html">Support</a>
+      <a class="lang" href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Moon &amp; Mood Journal</p>
+        <h1 class="display">A journal that keeps time <em>with the Moon.</em></h1>
+        <p class="lede">Each night, choose a vial for how you feel and write a single line. Lunagild marks the Moon&rsquo;s phase and light, and your words become a lantern drifting on the Dream Lake.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#closing">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            Coming to Google Play
+          </a>
+          <a class="btn btn-ghost" href="#vow">The privacy vow</a>
+        </div>
+        <ul class="chips">
+          <li>Android</li><li>English &amp; Tiếng Việt</li><li>No account</li><li>Works offline</li>
+        </ul>
+      </div>
+      <div class="art reveal">
+        <div class="arch">
+          <img src="assets/img/sanctuary.webp" width="720" height="1290" alt="Engraved gold illustration: a gothic sanctuary gate with a luna moth and a crescent Moon held in open hands, over still water.">
+        </div>
+        <svg class="hero-moon" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/>
+          <path id="heroLit" d="M50 6A44 44 0 0 1 50 94A18.2 44 0 0 0 50 6Z" fill="url(#moonLit)"/>
+        </svg>
+        <span class="caption">Ritual of the night</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="phases" aria-labelledby="phases-title">
+    <div class="wrap">
+      <h2 id="phases-title" class="eyebrow both" style="display:flex;justify-content:center">Eight phases, eight intentions</h2>
+      <ul class="phase-row">
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/></svg><span class="name">New Moon</span><span class="theme">Plant intentions</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 1 50 94A31.11 44 0 0 0 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Waxing Crescent</span><span class="theme">Tend the sprout</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 1 50 94A0 44 0 0 0 50 6Z" fill="url(#moonLit)"/></svg><span class="name">First Quarter</span><span class="theme">Cross the threshold</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 1 50 94A31.11 44 0 0 1 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Waxing Gibbous</span><span class="theme">Refine the path</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="url(#moonLit)" stroke="rgba(229,193,123,0.42)" stroke-width="1"/></svg><span class="name">Full Moon</span><span class="theme">Illuminate</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 0 50 94A31.11 44 0 0 0 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Waning Gibbous</span><span class="theme">Gratitude</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 0 50 94A0 44 0 0 0 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Last Quarter</span><span class="theme">Let go gently</span></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 0 50 94A31.11 44 0 0 1 50 6Z" fill="url(#moonLit)"/></svg><span class="name">Waning Crescent</span><span class="theme">Quiet rest</span></li>
+      </ul>
+      <p class="note">Phase, illumination and the Moon&rsquo;s sign are computed on your phone, for your city and time zone.</p>
+    </div>
+  </section>
+
+  <section class="section" id="ritual" aria-labelledby="ritual-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow both">The ritual of the night</p>
+        <h2 id="ritual-title" class="h2">One line a night. <em>Nothing more.</em></h2>
+        <p class="lede">A minute before sleep is enough. Over weeks, the lanterns show how your nights rise and fall with the Moon.</p>
+      </div>
+      <ol class="steps">
+        <li class="card reveal">
+          <div class="visual" aria-hidden="true">
+            <svg class="vial" viewBox="0 0 30 64"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B" stroke-opacity=".5"/><path d="M4 44h22v10a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#94A3B8" opacity=".85"/></svg>
+            <svg class="vial" viewBox="0 0 30 64"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B" stroke-opacity=".5"/><path d="M4 38h22v16a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#93C5FD" opacity=".85"/></svg>
+            <svg class="vial" viewBox="0 0 30 64" style="filter:drop-shadow(0 0 10px rgba(110,231,183,.55))"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B"/><path d="M4 31h22v23a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#6EE7B7"/></svg>
+            <svg class="vial" viewBox="0 0 30 64"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B" stroke-opacity=".5"/><path d="M4 26h22v28a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#D8B4FE" opacity=".85"/></svg>
+            <svg class="vial" viewBox="0 0 30 64"><path d="M11 2h8v10c6 3 9 8 9 15v27a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V27c0-7 3-12 9-15z" fill="none" stroke="#E5C17B" stroke-opacity=".5"/><path d="M4 20h22v34a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#FDE68A" opacity=".85"/></svg>
+          </div>
+          <span class="num">I.</span>
+          <h3 class="h3">Choose a vial</h3>
+          <p>Five vials of spirit, from Stillness and Mist to Serenity, Clarity and Radiance. Add a few tags if you like.</p>
+        </li>
+        <li class="card reveal">
+          <div class="visual" aria-hidden="true"><div class="lantern-line">The lake was calm tonight<span class="caret"></span></div></div>
+          <span class="num">II.</span>
+          <h3 class="h3">Write one line</h3>
+          <p>A thought, a dream, a small thank-you. Drafts are kept if you step away, and every entry can be edited or undone.</p>
+        </li>
+        <li class="card reveal">
+          <div class="visual" aria-hidden="true">
+            <div class="stamp">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1C142B" stroke="rgba(229,193,123,0.42)" stroke-width="1"/><path d="M50 6A44 44 0 0 1 50 94A31.11 44 0 0 1 50 6Z" fill="url(#moonLit)"/></svg>
+              <span>Waxing Gibbous<br>Light 78%</span>
+            </div>
+          </div>
+          <span class="num">III.</span>
+          <h3 class="h3">The Moon signs it</h3>
+          <p>Lunagild stamps the phase and light of that night onto your line, then sets it afloat as a lantern on the Dream Lake.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Inside Lunagild" style="padding-top:0">
+    <div class="wrap">
+      <div class="show">
+        <div class="phone-wrap reveal"><span class="halo"></span><div class="phone"><img src="assets/img/shots/sanctuary.webp" width="540" height="1140" loading="lazy" alt="The Sanctuary screen: tonight's Moon phase with a row of engraved moons, the Big Three seals, the five mood vials and a one-line journal field."></div></div>
+        <div class="reveal">
+          <p class="eyebrow">Sanctuary</p>
+          <h2 class="h2">Tonight, <em>at a glance.</em></h2>
+          <p class="lede">Open the app and the night is already set: the Moon&rsquo;s phase and light, how many nights until the Full Moon, and a place to write.</p>
+          <ul class="points">
+            <li><strong>Your Big Three</strong> &mdash; Sun, Moon and Rising seals, read from your birth time and place.</li>
+            <li><strong>Biorhythms</strong> drawn as a quiet wave, offered as a tool for reflection rather than a forecast.</li>
+            <li><strong>A breathing chamber</strong> for the 4&ndash;7&ndash;8 rhythm, with an optional 432&nbsp;Hz tone.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="show flip">
+        <div class="phone-wrap reveal"><span class="halo"></span><div class="phone"><img src="assets/img/shots/night-message.webp" width="540" height="1140" loading="lazy" alt="Tonight's Message screen: an engraved arch framing a dark New Moon, with the theme Plant intentions and a short reflective message."></div></div>
+        <div class="reveal">
+          <p class="eyebrow">Tonight&rsquo;s Message</p>
+          <h2 class="h2">One message, <em>for this night only.</em></h2>
+          <p class="lede">Each night has a single message, chosen by the Moon&rsquo;s phase and the sign it travels through. Eight phases across twelve signs make ninety-six nights of words to sit with.</p>
+          <ul class="points">
+            <li><strong>Fixed for the whole night</strong>, so it never shuffles when you open the app again.</li>
+            <li><strong>A prompt, not a prediction</strong>: an invitation to notice, set an intention or let something go.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="show">
+        <div class="phone-wrap reveal"><span class="halo"></span><div class="phone"><img src="assets/img/shots/chronicles.webp" width="540" height="1140" loading="lazy" alt="Chronicles graphs: a biorhythm wave over a lotus lake painting, the 28-Night Ring and vials for each Moon phase."></div></div>
+        <div class="reveal">
+          <p class="eyebrow">Chronicles</p>
+          <h2 class="h2">Your nights, <em>as lanterns.</em></h2>
+          <p class="lede">Every entry floats on the Dream Lake. Filter by tag, edit, or delete with undo. With time, patterns begin to glow.</p>
+          <ul class="points">
+            <li><strong>The 28-Night Ring</strong> &mdash; your last four weeks as a circle of lanterns, Full and New Moons marked.</li>
+            <li><strong>Vials by phase</strong> &mdash; your average mood in each of the eight phases, the brightest two lit up.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="more">
+        <div class="card reveal">
+          <div class="phone small"><img src="assets/img/shots/astrolabe.webp" width="540" height="1140" loading="lazy" alt="Astrolabe screen: an engraved celestial fresco dome with a star chart wheel."></div>
+          <h3 class="h3">Astrolabe</h3>
+          <p>Your star chart and today&rsquo;s sky, computed on the phone, plus a Moon compass that turns with your phone to find her in the sky.</p>
+        </div>
+        <div class="card reveal">
+          <div class="phone small"><img src="assets/img/shots/synastry.webp" width="540" height="1140" loading="lazy" alt="Palmistry and Synastry screen: two charts overlaid in a synastry wheel under a phoenix and serpent illustration."></div>
+          <h3 class="h3">Palm &amp; Synastry</h3>
+          <p>Read your own palm from engraved drawings, no camera. Compare charts with the people you love: five threads, five tiers.</p>
+        </div>
+        <div class="card reveal">
+          <div class="phone small"><img src="assets/img/shots/breath.webp" width="540" height="1140" loading="lazy" alt="Breathing chamber: a gold mandala in the dark with the words Hold your breath and a six second count."></div>
+          <h3 class="h3">Breathing chamber</h3>
+          <p>A slow mandala guides the 4&ndash;7&ndash;8 breath. The tone is optional, and every effect rests when you ask for less motion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lake" aria-label="The Dream Lake">
+    <img src="assets/img/lotus-lake.webp" width="1376" height="768" loading="lazy" alt="">
+    <canvas aria-hidden="true"></canvas>
+    <blockquote class="reveal">
+      <p>Every night you write becomes a lantern on the lake.</p>
+      <cite>Chronicles &middot; The Dream Lake</cite>
+    </blockquote>
+  </section>
+
+  <section class="section" id="seals" aria-labelledby="seals-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow both">The Codex</p>
+        <h2 id="seals-title" class="h2">Twelve seals, <em>engraved in gold.</em></h2>
+        <p class="lede">A medallion for each sign of the zodiac, with its lore and the reflective meaning of the eight Moon phases.</p>
+      </div>
+      <ul class="seals">
+        <li class="reveal"><img src="assets/img/seals/aries.webp" width="240" height="240" loading="lazy" alt=""><h3>Aries</h3><p>A gilded ram blazing through deep night &mdash; candid courage and the spark to carve a new path.</p></li>
+        <li class="reveal"><img src="assets/img/seals/taurus.webp" width="240" height="240" loading="lazy" alt=""><h3>Taurus</h3><p>A golden bull resting in a moonlit garden &mdash; unhurried steadiness and a quiet devotion to beauty.</p></li>
+        <li class="reveal"><img src="assets/img/seals/gemini.webp" width="240" height="240" loading="lazy" alt=""><h3>Gemini</h3><p>Twin stars trading whispers on the midnight breeze &mdash; agile curiosity and luminous expression.</p></li>
+        <li class="reveal"><img src="assets/img/seals/cancer.webp" width="240" height="240" loading="lazy" alt=""><h3>Cancer</h3><p>Silver tides cradling a pearl beneath the moon &mdash; tender intuition, memory, and quiet shelter.</p></li>
+        <li class="reveal"><img src="assets/img/seals/leo.webp" width="240" height="240" loading="lazy" alt=""><h3>Leo</h3><p>A gilded lion bearing solar warmth beneath the stars &mdash; generous presence and a radiant heart.</p></li>
+        <li class="reveal"><img src="assets/img/seals/virgo.webp" width="240" height="240" loading="lazy" alt=""><h3>Virgo</h3><p>A golden sheaf gleaming under late stars &mdash; quiet discernment, grace, and thoughtful craft.</p></li>
+        <li class="reveal"><img src="assets/img/seals/libra.webp" width="240" height="240" loading="lazy" alt=""><h3>Libra</h3><p>Gilded scales poised in a still night sky &mdash; a longing for harmony, grace, and clear balance.</p></li>
+        <li class="reveal"><img src="assets/img/seals/scorpio.webp" width="240" height="240" loading="lazy" alt=""><h3>Scorpio</h3><p>A golden scorpion veiled beside night-blooming cereus &mdash; fierce renewal and perceptive depth.</p></li>
+        <li class="reveal"><img src="assets/img/seals/sagittarius.webp" width="240" height="240" loading="lazy" alt=""><h3>Sagittarius</h3><p>A flame-tipped arrow arching across the night sky &mdash; candid wonder and a love of open horizons.</p></li>
+        <li class="reveal"><img src="assets/img/seals/capricorn.webp" width="240" height="240" loading="lazy" alt=""><h3>Capricorn</h3><p>A mountain goat atop a starlit peak &mdash; quiet endurance, composure, and devotion to what lasts.</p></li>
+        <li class="reveal"><img src="assets/img/seals/aquarius.webp" width="240" height="240" loading="lazy" alt=""><h3>Aquarius</h3><p>A starlit vessel pouring silver streams into the night &mdash; independent vision and humane clarity.</p></li>
+        <li class="reveal"><img src="assets/img/seals/pisces.webp" width="240" height="240" loading="lazy" alt=""><h3>Pisces</h3><p>Twin golden fish circling a moonlit lake &mdash; tender imagination, empathy, and deep intuition.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="vow" aria-labelledby="vow-title">
+    <div class="wrap vow">
+      <div class="dome reveal"><span class="ring" aria-hidden="true"></span><img src="assets/img/celestial-dome.webp" width="900" height="900" loading="lazy" alt="Engraved celestial fresco: zodiac creatures circling a gold astrolabe on a deep blue sky."></div>
+      <div class="reveal">
+        <p class="eyebrow">The Sanctuary vow</p>
+        <h2 id="vow-title" class="h2">Your nights stay <em>on your phone.</em></h2>
+        <p class="lede">Lunagild has no servers holding your journal and does not even ask for Internet access. The sky is computed on the device; the city list ships inside the app.</p>
+        <ul class="counts">
+          <li><b>0</b><span>Accounts to create</span></li>
+          <li><b>0</b><span>Ads, in any version</span></li>
+          <li><b>0</b><span>Analytics or trackers</span></li>
+          <li><b>0</b><span>Internet permission</span></li>
+        </ul>
+        <p class="muted">Lock the app with a PIN or your fingerprint. Move to a new phone with a backup file you save yourself, optionally sealed with a password. Erase everything in one place, for good.</p>
+        <p><a href="privacy.html">Read the privacy policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="narrow">
+      <div class="section-head center reveal">
+        <p class="eyebrow both">Questions</p>
+        <h2 id="faq-title" class="h2">Before you begin</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Why does Lunagild work without Internet?</summary><div><p>Sun, Moon and planet positions are computed on your device, and the city list ships inside the app. Nothing needs to be fetched, so nothing is sent.</p></div></details>
+        <details><summary>What if I don&rsquo;t know my birth time?</summary><div><p>The app uses 12:00 noon. Your Sun sign stays correct; your Moon sign may differ if the Moon changed sign that day; your Rising sign and houses are hidden. You can add your birth time later.</p></div></details>
+        <details><summary>Does palm reading use the camera?</summary><div><p>No. You choose your hand shape and three main lines from the illustrations.</p></div></details>
+        <details><summary>Is this a fortune-telling app?</summary><div><p>No. Lunagild is a journal for self-reflection. Its astrological, lunar, biorhythm, palm and compatibility content does not predict the future and is not medical, psychological, financial or legal advice.</p></div></details>
+        <details><summary>How do I move my journal to a new phone?</summary><div><p>Settings &gt; Export backup, copy the .json file to the new phone, then choose Restore from backup.</p></div></details>
+      </div>
+      <p class="center" style="margin-top:22px"><a href="support.html">More help and contact</a></p>
+    </div>
+  </section>
+
+  <section class="section closing" id="closing" aria-labelledby="closing-title">
+    <div class="narrow reveal">
+      <img class="icon" src="assets/img/app-icon.webp" width="512" height="512" alt="Lunagild app icon: a gold crescent Moon with a star and lotus flowers.">
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1l2.2 6.8L19 10l-6.8 2.2L10 19l-2.2-6.8L1 10l6.8-2.2z" fill="currentColor"/></svg></div>
+      <h2 id="closing-title" class="h2" style="margin-top:22px">Lunagild is coming <em>to Google Play.</em></h2>
+      <p class="lede">Free on Android, in English and Vietnamese. No ads in any version.</p>
+      <div class="actions">
+        <span class="btn btn-gold" aria-disabled="true">Coming soon on Google Play</span>
+        <a class="btn btn-ghost" href="support.html">Contact</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./" aria-label="Lunagild home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.2A12 12 0 1 0 26.8 22.5 10 10 0 1 1 20.5 5.2Z" fill="url(#goldStroke)"/><path d="M25 5.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#FFF3D1"/></svg>
+        <span>Lunagild</span>
+      </a>
+      <p style="margin-top:14px">A moon &amp; mood journal. Offline, private, without ads.</p>
+    </div>
+    <div>
+      <h2>Lunagild</h2>
+      <ul><li><a href="#ritual">Ritual</a></li><li><a href="#seals">Twelve Seals</a></li><li><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li></ul>
+    </div>
+    <div>
+      <h2>Help &amp; legal</h2>
+      <ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul>
+    </div>
+    <p class="fine">For self-reflection, journaling and entertainment. Lunagild does not predict the future and is not medical, psychological, financial or legal advice.<br>Positions computed with <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> (MIT). City data &copy; <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Typeface TeX Gyre Pagella (<a href="https://www.gust.org.pl/projects/e-foundry/licenses">GUST Font License</a>).<br>&copy; 2026 Lunagild.</p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
